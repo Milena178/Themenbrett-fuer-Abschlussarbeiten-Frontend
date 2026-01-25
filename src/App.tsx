@@ -32,7 +32,7 @@ const [showLoginDialog, setShowLoginDialog] = React.useState(false);
             <LinkContainer to="/prefs">
               <a className="navbar-text me-3">Prefs</a>
             </LinkContainer>
-          
+
             <Button type="button" variant="outline-warning" className="d-none d-lg-inline-block" onClick={()=> setShowLoginDialog(true)}>Login</Button>
           </Navbar.Collapse>
         </Container>

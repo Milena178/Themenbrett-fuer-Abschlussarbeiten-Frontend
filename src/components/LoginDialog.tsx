@@ -6,7 +6,7 @@ type LoginDialogProps = {
     onHide: () => void;
 }
 
-export default function LoginDialog({ show, onHide }: LoginDialogProps) {
+ export default function LoginDialog({ show, onHide }: LoginDialogProps) {
     const [data, setData] = React.useState({ id: "", pass: "" });
 
     function update(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
@@ -20,13 +20,16 @@ export default function LoginDialog({ show, onHide }: LoginDialogProps) {
     function onCancel() { onHide(); }
 
     return (
+        //keine eigene, über den Router zu adressierende Seite
         <Modal backdrop="static" show={show} centered onHide={onHide}>
             <form>
                 <Modal.Header closeButton><Modal.Title>Login</Modal.Title></Modal.Header>
+
                 <Modal.Body>
                     <label>Campus ID: <input type="text" name="id" onChange={update} /></label>
                     <label>Passwort: <input type="password" name="pass" onChange={update} /></label>
                 </Modal.Body>
+
                 <Modal.Footer>
                     <Button variant="secondary" onClick={onCancel}>Abbrechen</Button>
                     <Button variant="primary" onClick={() => onLogin(data.id, data.pass)}>OK</Button>
