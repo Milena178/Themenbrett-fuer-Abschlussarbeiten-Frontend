@@ -4,10 +4,13 @@ import { PageGebiet } from "./components/PageGebiet";
 import { PageAdmin } from "./components/PageAdmin";
 import { PageThema } from "./components/PageThema";
 import { PagePrefs } from "./components/PagePrefs";
-import { Container, Navbar } from "react-bootstrap";
+import { Button, Container, Navbar } from "react-bootstrap";
 import { LinkContainer } from "./components/LinkContainer";
+import React from "react";
+import LoginDialog from "./components/LoginDialog";
 
 export default function App() {
+const [showLoginDialog, setShowLoginDialog] = React.useState(false);
 
   return (
     <>
@@ -29,12 +32,14 @@ export default function App() {
             <LinkContainer to="/prefs">
               <a className="navbar-text me-3">Prefs</a>
             </LinkContainer>
-
-            <span className="navbar-text">Login</span>
+          
+            <Button type="button" variant="outline-warning" className="d-none d-lg-inline-block" onClick={()=> setShowLoginDialog(true)}>Login</Button>
           </Navbar.Collapse>
         </Container>
       </Navbar>
 
+      <LoginDialog show={showLoginDialog} onHide={()=> setShowLoginDialog(false)}/>
+        
       <Routes>
         <Route path="/" element={<PageIndex />} />
         <Route path="/gebiet/:id" element={<PageGebiet />} />
