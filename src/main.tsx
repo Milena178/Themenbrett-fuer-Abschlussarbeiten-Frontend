@@ -13,8 +13,8 @@ const root = createRoot(
 root.render(
   <StrictMode>
     <BrowserRouter>
-    <ErrorBoundary FallbackComponent={ErrorFallback}>
-      <App />
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <App />
       </ErrorBoundary>
     </BrowserRouter>
   </StrictMode>

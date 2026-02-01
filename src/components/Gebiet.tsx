@@ -32,20 +32,20 @@ export function Gebiet({ gebiet }: GebietProps) {
   return (
     <Card className="mb-4 text-center border-dark" style={{ width: '35rem' }}>
       <Card.Body>
-      <Card.Title>{gebiet.name}</Card.Title>
-      <Button variant="warning"><Link to="/">Zurück zu Allen Gebieten</Link></Button>
-      <Card.Text className="text-muted/">Beschreibung: {gebiet.beschreibung}</Card.Text>
-      <Card.Text className="text-muted/">Themen Anzahl: {gebiet.anzahlThemen}</Card.Text>
-      <Card.Text className="text-muted/">Verwalter Name: {gebiet.verwalterName}</Card.Text>
-      <Card.Text className="text-muted/">Erstellt am: {gebiet.createdAt}</Card.Text>
-      <Card.Text className="text-muted/">Public: {answer}</Card.Text>
-      <Card.Title>Alle Themen</Card.Title>
-      {alleThemen.map(thema => (
-        <div key={thema.id}>
-          <Card.Text className="text-muted/">{thema.titel}</Card.Text>
-          <Button variant="warning"><Link to={`/thema/${thema.id}`}>Details</Link></Button>
-        </div>
-      ))}
+        <Card.Title>{gebiet.name}</Card.Title>
+        <Button variant="warning"><Link to="/">Zurück zu Allen Gebieten</Link></Button>
+        <Card.Text className="text-muted/">Beschreibung: {gebiet.beschreibung}</Card.Text>
+        <Card.Text className="text-muted/">Themen Anzahl: {gebiet.anzahlThemen}</Card.Text>
+        <Card.Text className="text-muted/">Verwalter Name: {gebiet.verwalterName}</Card.Text>
+        <Card.Text className="text-muted/">Erstellt am: {gebiet.createdAt}</Card.Text>
+        <Card.Text className="text-muted/">Public: {answer}</Card.Text>
+        <Card.Title>Alle Themen</Card.Title>
+        {alleThemen.map(thema => (
+          <div key={thema.id}>
+            <Card.Text className="text-muted/">{thema.titel}</Card.Text>
+            <Button variant="warning"><Link to={`/thema/${thema.id}`}>Details</Link></Button>
+          </div>
+        ))}
       </Card.Body>
     </Card>
 

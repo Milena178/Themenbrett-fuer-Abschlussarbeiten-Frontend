@@ -30,7 +30,7 @@ export function PageThema() {
     if (!thema) {
         return <div>Laden...</div>
     }
-    
+
     return (
         <Thema thema={thema} />
     );

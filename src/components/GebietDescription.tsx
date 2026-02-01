@@ -8,7 +8,7 @@ type GebietDescriptionProps = {
 
 export function GebietDescription({ gebiet }: GebietDescriptionProps) {
   return (
-  
+
     <Card className="mb-4 text-center border-dark" style={{ width: '35rem' }}>
       <Card.Body>
         <Card.Title>{gebiet.name}</Card.Title>

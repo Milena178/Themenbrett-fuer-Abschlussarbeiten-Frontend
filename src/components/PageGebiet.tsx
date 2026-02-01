@@ -23,14 +23,15 @@ export function PageGebiet() {
             })
     }, [id]);
 
-    if(error){
+    if (error) {
         return <div>Error: {error}</div>
     }
-    if(!gebiet){
+    if (!gebiet) {
         return <div>Laden...</div>
     }
 
     return (
-        <Gebiet gebiet={gebiet}/>
+        <Gebiet gebiet={gebiet} />
     );
 }
+

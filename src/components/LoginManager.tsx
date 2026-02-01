@@ -1,38 +1,40 @@
 import React from "react";
-import { useErrorBoundary } from "react-error-boundary";
-import { LoginContext } from "./LoginContext";
-import { LoginResource } from "../Resources";
+import { LoginContext } from "../LoginContext";
+import type { LoginResource } from "../Resources";
 
 type LoginManagerProps = {
     children: React.ReactNode;
 }
 
-export default  function LoginManager({ children }:LoginManagerProps){
-    const[loginInfo, setLoginInfo] = React.useState<LoginResource | false | undefined>(undefined);
-    const{ showBoundary } = useErrorBoundary();
+export default function LoginManager({ children }: LoginManagerProps) {
+    const [login, setLogin] = React.useState<LoginResource | null>(null);
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         (async () => {
-            try{
+            try {
                 const response = await fetch(`${import.meta.env.VITE_API_SERVER_URL}/api/login`, {
-                    credentials: "include" as RequestCredentials
+                    credentials: "include"
                 });
-                
-                if(response.ok){
-                    const data= await response.json();
-                    setLoginInfo(data);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    setLogin(data);
+                } else if (response.status === 401) {
+                    setLogin(null);
                 } else {
-                    throw new Error(`Login Status konnte nicht geladen werden(${response.status})`);
-                } 
-            }catch(error){
-                showBoundary(error);
+                    throw new Error(`Login Status konnte nicht geladen werden (${response.status})`);
+                }
+            } catch (error) {
+                console.error(error);
+                setLogin(null);
             }
         })();
-    }, [showBoundary]);
+    }, []);
 
     return (
-        <LoginContext.Provider value={{loginInfo, setLoginInfo}}>
+        <LoginContext.Provider value={{ login, setLogin }}>
             {children}
         </LoginContext.Provider>
     );
 }
+
